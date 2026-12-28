@@ -25,13 +25,52 @@ article{width:min(280px,100%)}
 .bos{display:grid;place-content:center;height:100%;border-radius:12px;background:var(--kagit);color:var(--zemin);border:6px double var(--yaprak);font:1.8rem 'IM Fell English',serif}
 .yon{color:var(--gul)}.bitki{color:var(--yaprak);font-style:italic}
 @media(prefers-reduced-motion:reduce){.don{animation:none}.ic{transition:none}}
+#yapraklar{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+#yapraklar i{position:absolute;background:var(--yaprak);opacity:.14;border-radius:0 100% 0 100%;animation:sal 7s ease-in-out infinite alternate}
+@keyframes sal{to{translate:8px 14px;rotate:25deg}}
+#giris,#yorum{max-width:460px;margin:20px auto;padding:22px;border:4px double var(--altin);border-radius:180px 180px 16px 16px;background:#16271edd}
+#giris{padding-top:56px}#yorum{border-radius:16px;text-align:left;max-width:640px}
+input,select{display:block;width:100%;margin:8px 0;padding:10px;font:inherit;border-radius:8px;border:1px solid var(--altin);background:var(--kagit);color:var(--zemin)}
+#nefes{touch-action:none;user-select:none;-webkit-user-select:none;background:linear-gradient(90deg,#6f8f5a var(--d,0%),transparent var(--d,0%))}
+[hidden]{display:none!important}#ses{position:fixed;top:8px;right:8px}
+@media(prefers-reduced-motion:reduce){#yapraklar i{animation:none}}
+body{background:linear-gradient(#dfe6dc,#f4ead0 55%,#e9dcb8) fixed;color:#3b3226;font-size:18px}
+#manzara{position:fixed;left:0;bottom:0;width:100%;height:75vh;z-index:-2;pointer-events:none}
+body::after{content:"";position:fixed;inset:10px;border:1px solid #a68a45;outline:3px double #a68a45;outline-offset:3px;border-radius:14px;pointer-events:none}
+h1{color:#4c5f3c;letter-spacing:.02em;margin-top:28px}
+button{color:#3b3226;border-color:#a68a45;background:#f8f0dacc}
+button[aria-pressed=true],#at{background:#5d7048;color:#fbf4df}
+#nefes{background:linear-gradient(90deg,#a9bd8f var(--d,0%),#f8f0da var(--d,0%))}
+#giris,#yorum,article{background:#fbf5e3ee;border:4px double #a68a45;box-shadow:0 14px 40px #4c3d1e26}
+article{padding:14px;border-radius:18px}
+#yorum{padding:clamp(20px,5vw,44px);line-height:1.8}#yorum h2,#yorum h3{text-align:center;color:#4c5f3c}#yorum h3{margin-top:28px}
+.yon{color:#a4533d}.bitki{color:#5d7048}#yapraklar i{background:#7d9364;opacity:.22}
+#kolaj{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden}
+#kolaj b{position:absolute;top:0;bottom:0;width:42%;background:url(images/sol.jpg) center/cover;opacity:.55;filter:sepia(.3) saturate(.8);-webkit-mask-image:linear-gradient(90deg,#000 35%,transparent);mask-image:linear-gradient(90deg,#000 35%,transparent)}
+#kolaj b+b{right:0;background-image:url(images/sag.jpg);-webkit-mask-image:linear-gradient(270deg,#000 35%,transparent);mask-image:linear-gradient(270deg,#000 35%,transparent)}
+#kolaj img{position:absolute;width:min(12vw,170px);border-radius:10px;box-shadow:0 12px 28px #3b32264d}
+@media(max-width:1000px){#kolaj img{display:none}#kolaj b{width:70%;opacity:.3}}
 </style></head><body>
+<div id="kolaj" aria-hidden="true"><b></b><b></b></div>
+<div id="yapraklar" aria-hidden="true"></div><button id="ses" hidden>Sesi kapat</button>
 <h1>Kök & Kehanet</h1>
 <p>Niyetini tut, zarı at. Toprak cevabını versin.</p>
+<section id="giris">
+<h2>Ormana girmeden önce</h2>
+<input id="isim" placeholder="Adın" maxlength="30" aria-label="Adın">
+<select id="cins" aria-label="Cinsiyet"><option value="">Cinsiyet (istersen)</option><option>Kadın</option><option>Erkek</option><option>Belirtmek istemiyorum</option></select>
+<select id="ruh" aria-label="Ruh hali"><option value="">Bugün nasılsın?</option><option>Huzurlu</option><option>Kaygılı</option><option>Heyecanlı</option><option>Yorgun</option><option>Kırgın</option></select>
+<select id="ot" aria-label="Ot seç"><option value="">Avucuna bir ot al</option><option>Lavanta</option><option>Biberiye</option><option>Papatya</option></select>
+<p>Niyetini düşün ve düğmeye basılı tutarak derin bir nefes al.</p>
+<button id="nefes">Basılı tut</button><p id="uyari" aria-live="polite"></p>
+<p><small>Bilgilerin kaydedilmez, hiçbir yere gönderilmez.</small></p>
+</section>
+<div id="oyun" hidden>
 <div><button class="mod" data-n="1" aria-pressed="true">Günün kartı</button><button class="mod" data-n="3" aria-pressed="false">Geçmiş, şimdi, gelecek</button></div>
 <div id="zar" aria-live="polite">❦</div>
 <button id="at">Zarı at</button>
 <div id="masa"></div>
+<div id="yorum" hidden></div></div>
 <p><small>Eğlence amaçlıdır.</small></p>
 <script>
 // ad | bitki | bitkinin dili | düz anlam | ters anlam
@@ -58,20 +97,74 @@ Güneş|Ayçiçeği|neşe|Açıklık, başarı ve sevinç seninle.|Neşe burada 
 Mahkeme|Boru çiçeği|uyanış|Bir çağrı var. Geçmişi affet ve ayağa kalk.|Kendini fazla yargılıyorsun. Çağrıyı duy.
 Dünya|Çiçek çelengi|tamamlanma|Bir döngü güzelce kapanıyor. Emeğini kutla.|Son adım eksik. Yarım kalanı bitir.`.split('\n').map(s=>s.split('|'));
 const zar=document.getElementById('zar'),at=document.getElementById('at'),masa=document.getElementById('masa');
-let n=1;
+let n=1,kisi={};
+const $=id=>document.getElementById(id);
+// seçimler bu kartların gelme şansını 3 katına çıkarır
+const ETKI={Huzurlu:[3,14,17,21],Kaygılı:[2,8,16,18],Heyecanlı:[0,1,7,19],Yorgun:[9,12,14,17],Kırgın:[6,13,17,20],Lavanta:[2,14,17,18],Biberiye:[1,4,7,11],Papatya:[3,8,19,21]};
+const GECMIS=['her şeyi geride bırakıp bilmediğin bir yola çıkmayı göze almışsın','elindekilerle yoktan bir şey kurmuşsun','kimseye söylemediğin bir şeyi içinde taşımışsın','birine ya da bir işe çok emek vermişsin','güçlü durmak zorunda kalmışsın','birinin öğüdü yolunu değiştirmiş','kalbinle aklın arasında bir seçim yapmışsın','inatla mücadele edip yol almışsın','öfken yerine sabrını seçmişsin','kalabalıktan çekildiğin bir dönem olmuş','beklemediğin bir anda şansın dönmüş','haksızlığa uğradığını hissetmişsin','uzun süre arada kalıp beklemişsin','bir şeyin bitişini kabullenmek zorunda kalmışsın','iki uç arasında denge aramışsın','sana iyi gelmeyen bir şeye bağlanmışsın','güvendiğin bir şey aniden sarsılmış','zor bir zamandan sonra yeniden umut etmişsin','belirsizlik yüzünden uykun kaçmış','içten güldüğün, parladığın bir dönem yaşamışsın','kendinle hesaplaşıp yeniden başlamışsın','önemli bir şeyi sonuna kadar getirmişsin'];
+function sec(deste){
+  const w=deste.map(k=>1+[kisi.ruh,kisi.ot].filter(x=>ETKI[x].includes(k)).length*2);
+  let x=Math.random()*w.reduce((a,b)=>a+b);
+  return deste.splice(w.findIndex(v=>(x-=v)<0),1)[0];
+}
+const OGUT=['Bu hafta daha önce yapmadığın küçük bir şeyi dene.','Aklındaki fikri yaz ve ilk adımı bugün at.','Rüyalarını ve ilk hislerini not et.','Bedenine iyi bak; güzel bir yemek, bir yürüyüş.','Ertelediğin bir düzeni kur, gerekirse hayır de.','Güvendiğin, görmüş geçirmiş biriyle konuş.','Sevdiğin kişiye içinden geçeni açıkça söyle.','Tek bir hedef seç, dikkatini dağıtanı kenara koy.','Kendine sert davrandığın yerde yumuşa.','Bir akşamını ekransız, yalnız geçir.','Kontrol edemediğini bırak, edebildiğine hazırlan.','İki tarafı da yazıp dürüstçe tart.','Bir gün bekle, sonra aynı soruya yeniden bak.','Artık kullanmadığın bir şeyi uğurla.','Gününe dinlenmeye de yer aç.','Seni yoran bir alışkanlığı üç gün bırakmayı dene.','Sarsılan şeyin altında neyin sağlam kaldığına bak.','Küçük bir dilek tut ve ona doğru bir şey yap.','Korkunu kâğıda dök; gündüz tekrar oku.','Seni güldüren insanlarla vakit geçir.','Kendini affettiğin bir cümle kur.','Bitirdiklerini say ve kendini kutla.'];
+const RUH={Huzurlu:'İçindeki sakinlik, kartları aceleye kapılmadan okuman için iyi bir zemin. Bu dinginliği neye borçlu olduğunu hatırla.',Kaygılı:'Zihnin şu sıra ileriye koşuyor olabilir. Kartlar kesin bir hüküm değil; bugüne dönüp tek bir adıma bakman için bir davet.',Heyecanlı:'İçinde kıpır kıpır bir enerji var. Onu dağıtmadan tek bir yöne akıtırsan güzel şeyler kurabilirsin.',Yorgun:'Uzun bir yoldan geliyor gibisin. Her cevabı bugün bulmak zorunda değilsin; toprak da kışın dinlenir.',Kırgın:'Bir şey canını yakmış olabilir. Bunu küçümseme; kendine, bir dosta davranacağın kadar şefkatli davran.'};
+const OT={Lavanta:'Avucuna aldığın lavanta sakinliği simgeler: cevabı zorlamadan bekle.',Biberiye:'Seçtiğin biberiye hafızayı simgeler: eski bir dersin bugün işine yarayabilir.',Papatya:'Seçtiğin papatya sabrı ve sadeliği simgeler: en basit yol bazen en doğrusudur.'};
+function yorumla(c){
+  const y=$('yorum'),t=c.filter(x=>x[1]).length,p=m=>{const e=document.createElement('p');e.textContent=m;y.append(e)};
+  y.innerHTML='<h2></h2>';y.firstChild.textContent=kisi.isim+', toprağın sana anlattığı';
+  const h3=m=>{const e=document.createElement('h3');e.textContent=m;y.append(e)};
+  p(`Sevgili ${kisi.isim}, ormana girerken kendini ${kisi.ruh.toLocaleLowerCase('tr')} hissettiğini söyledin. ${RUH[kisi.ruh]}`);
+  p(`${OT[kisi.ot]} ${['Üç kartın da düz geldi: rüzgâr büyük ölçüde arkanda.','Bir kartın ters geldi: yol açık ama bir pürüz ilgini istiyor.','İki kartın ters geldi: ilerlemeden önce içindeki düğümlere bakmak iyi olur.','Üç kartın da ters geldi: bu bir felaket haberi değil, durup dinlenme çağrısı.'][t]}`);
+  c.forEach(([k,ters],i)=>{
+    const [ad,bitki,dil,duz,tanlam]=K[k];
+    h3(['Köklerin: ','Gövden: ','Filizlerin: '][i]+ad);
+    p([`Hayatının bir noktasında ${GECMIS[k]} gibi görünüyor. O günler sandığından daha çok iz bırakmış olabilir.`,`Şu anki halinin merkezinde bu kart duruyor. Günlük telaşın altında asıl mesele burada olabilir.`,`Bu kart kesin bir gelecek değil, bugünkü yönün sürerse karşılaşabileceğin bir ihtimal.`][i]);
+    p(`${ters?tanlam:duz} ${ters?'Ters gelişi, bu enerjinin içe döndüğünü ya da henüz akacak yer bulamadığını anlatıyor.':'Düz gelişi, bu enerjiyi rahatça kullanabileceğini anlatıyor.'}`);
+    p(`Kartın bitkisi ${bitki.toLocaleLowerCase('tr')}; dili ise ${dil}. Kendine şunu sor: Hayatımda bunun karşılığı nerede? ${OGUT[k]}`);
+  });
+  h3('Üçü birlikte');
+  p(`Hikâyen ${K[c[0][0]][2]} temasından başlıyor, bugün ${K[c[1][0]][2]} ile sınanıyor ve ${K[c[2][0]][2]} yönüne uzanıyor. Geçmişte öğrendiğin şey, bugünkü düğümü çözmek için elindeki en iyi araç olabilir.`);
+  p(`${kisi.isim}, son söz sende. Kartlar bir ayna tutar, kararı sen verirsin. Bu yorumdan sana dokunan tek cümleyi al, gerisini rüzgâra bırak.`);
+  y.hidden=false;
+}
+let sayac,d=0;
+const birak=()=>{clearInterval(sayac);d=0;$('nefes').style.setProperty('--d','0%')};
+function basla(){
+  kisi={isim:$('isim').value.trim(),ruh:$('ruh').value,ot:$('ot').value,cins:$('cins').value};
+  if(!kisi.isim||!kisi.ruh||!kisi.ot){$('uyari').textContent='Adını, ruh halini ve otunu seç.';return}
+  birak();kuslar();
+  sayac=setInterval(()=>{d+=2;$('nefes').style.setProperty('--d',d+'%');
+    if(d>=100){birak();$('giris').hidden=true;$('oyun').hidden=false}},60);
+}
+$('nefes').onpointerdown=basla;
+$('nefes').onkeydown=e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();basla()}};
+['pointerup','pointerleave','pointercancel','keyup'].forEach(o=>$('nefes').addEventListener(o,birak));
+let acik=true;
+const orman=new Audio('ses.mp3');orman.loop=true;orman.volume=.6;
+function kuslar(){$('ses').hidden=false;if(acik)orman.play().catch(()=>{})}
+$('ses').onclick=()=>{acik=!acik;acik?orman.play():orman.pause();$('ses').textContent=acik?'Sesi kapat':'Sesi aç'};
+[5,18,3,17,19,21,6,14].forEach((k,i)=>{
+  const e=new Image();e.src=`images/${String(k).padStart(2,'0')}.jpg`;e.alt='';
+  const sira=Math.floor(i/2);
+  e.style.cssText=`top:${4+sira*24}%;${i%2?'right':'left'}:${sira%2?9:2}%;rotate:${(i%2?1:-1)*(sira%2?-7:9)}deg`;
+  $('kolaj').append(e)});
+for(let i=0;i<30;i++){const e=document.createElement('i'),b=20+Math.random()*70;
+  e.style.cssText=`width:${b}px;height:${b}px;left:${Math.random()*100}%;top:${Math.random()*100}%;rotate:${Math.random()*360}deg;animation-delay:-${Math.random()*7}s`;$('yapraklar').append(e)}
 const rast=m=>Math.floor(Math.random()*m),bekle=t=>new Promise(r=>setTimeout(r,t));
 document.querySelectorAll('.mod').forEach(b=>b.onclick=()=>{
-  if(at.disabled)return;n=+b.dataset.n;masa.innerHTML='';zar.textContent='❦';
+  if(at.disabled)return;n=+b.dataset.n;masa.innerHTML='';$('yorum').hidden=true;zar.textContent='❦';
   document.querySelectorAll('.mod').forEach(x=>x.setAttribute('aria-pressed',x===b));
 });
 at.onclick=async()=>{
-  at.disabled=true;masa.innerHTML='';
+  at.disabled=true;masa.innerHTML='';$('yorum').hidden=true;const cekilen=[];
   const deste=[...K.keys()];
   for(let i=0;i<n;i++){
     zar.classList.add('don');
     for(let j=0;j<12;j++){zar.textContent=1+rast(22);await bekle(80)}
     zar.classList.remove('don');
-    const no=deste.splice(rast(deste.length),1)[0],ters=Math.random()<.5;
+    const no=sec(deste),ters=Math.random()<(['Kaygılı','Kırgın','Yorgun'].includes(kisi.ruh)?.4:.25);
+    cekilen.push([no,ters]);
     zar.textContent=no+1;
     const [ad,bitki,dil,duz,tanlam]=K[no],a=document.createElement('article');
     a.innerHTML=`${n>1?`<h3>${['Geçmiş','Şimdi','Gelecek'][i]}</h3>`:''}
@@ -80,6 +173,7 @@ at.onclick=async()=>{
     masa.append(a);
     await bekle(100);a.querySelector('.kart').classList.add('acik');await bekle(900);
   }
+  if(n===3)yorumla(cekilen);
   at.disabled=false;
 };
 </script></body></html>
