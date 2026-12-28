@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kök & Kehanet</title>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Alegreya:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--zemin:#1f3329;--yaprak:#a9bd8f;--kagit:#efe4c8;--gul:#c9806a;--altin:#cfae62}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 50% 0,#36533f,var(--zemin) 65%) fixed var(--zemin);color:var(--kagit);font:17px/1.6 Alegreya,Georgia,serif;text-align:center;padding:24px 16px}
+h1{font:400 clamp(2.4rem,9vw,4rem)/1.1 'IM Fell English',serif;margin:8px 0}
+h2,h3{font-family:'IM Fell English',serif;font-weight:400;margin:0 0 4px}
+button{font:inherit;cursor:pointer;border:1px solid var(--altin);background:none;color:var(--kagit);border-radius:30px;padding:8px 20px;margin:4px}
+button[aria-pressed=true],#at{background:var(--altin);color:var(--zemin);font-weight:700}
+button:disabled{opacity:.5}
+#zar{width:96px;height:96px;margin:20px auto 8px;display:grid;place-items:center;font:2.6rem 'IM Fell English',serif;background:var(--kagit);color:var(--zemin);border-radius:22px;border:4px double var(--altin)}
+.don{animation:d .25s linear infinite}@keyframes d{to{transform:rotate(360deg)}}
+#masa{display:flex;flex-wrap:wrap;justify-content:center;gap:28px;margin-top:28px}
+article{width:min(280px,100%)}
+.kart{aspect-ratio:2/3;perspective:900px}
+.ic{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .9s}
+.acik .ic{transform:rotateY(180deg)}
+.ic>*{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;border-radius:12px;object-fit:cover}
+.on{transform:rotateY(180deg)}
+.on img{width:100%;height:100%;border-radius:12px;object-fit:cover}
+.ters img{rotate:180deg}
+.bos{display:grid;place-content:center;height:100%;border-radius:12px;background:var(--kagit);color:var(--zemin);border:6px double var(--yaprak);font:1.8rem 'IM Fell English',serif}
+.yon{color:var(--gul)}.bitki{color:var(--yaprak);font-style:italic}
+@media(prefers-reduced-motion:reduce){.don{animation:none}.ic{transition:none}}
+</style></head><body>
+<h1>Kök & Kehanet</h1>
+<p>Niyetini tut, zarı at. Toprak cevabını versin.</p>
+<div><button class="mod" data-n="1" aria-pressed="true">Günün kartı</button><button class="mod" data-n="3" aria-pressed="false">Geçmiş, şimdi, gelecek</button></div>
+<div id="zar" aria-live="polite">❦</div>
+<button id="at">Zarı at</button>
+<div id="masa"></div>
+<p><small>Eğlence amaçlıdır.</small></p>
+<script>
+// ad | bitki | bitkinin dili | düz anlam | ters anlam
+const K=`Deli|Karahindiba|rüzgâra güvenmek|Yeni bir başlangıç kapıda. Merakını izle, ilk adımı at.|Acele ediyorsun. Atlamadan önce yere bak.
+Büyücü|Adaçayı|niyeti eyleme dökmek|İhtiyacın olan her şey elinde. Şimdi yapma zamanı.|Gücün dağılıyor. Tek bir işe odaklan.
+Azize|Ay çiçeği|sessizce bilmek|İç sesin cevabı biliyor. Sessiz kal ve dinle.|Sezgini bastırıyorsun. Gürültüden uzaklaş.
+İmparatoriçe|Gül ve buğday|bereket|Emeğin filizleniyor. Kendine ve sevdiklerine özen göster.|Vermekten yoruldun. Önce kendi toprağını sula.
+İmparator|Meşe|sağlam kök|Düzen kur, sınır çiz. Kararlılık seni taşır.|Katılık seni yoruyor. Biraz esne.
+Aziz|Zeytin|kuşaktan kuşağa bilgelik|Bir bilenden öğüt al. Denenmiş yol işine yarar.|Kalıplar dar geliyor. Kendi yolunu sorgula.
+Aşıklar|Hanımeli|birbirine sarılmak|Kalpten bir bağ ve önemli bir seçim var.|Değerlerinle seçimin uyuşmuyor. Dürüstçe konuş.
+Savaş Arabası|Defne|zafer|İradenle ilerle. Dizginler sende.|Yönler birbirini çekiyor. Dur ve rotanı seç.
+Güç|Gelincik ve deve dikeni|narin cesaret|Yumuşaklık, zorlamaktan güçlüdür. Sabret.|Kendinden şüphe ediyorsun. Geçmiş cesaretini hatırla.
+Ermiş|Eğrelti ve yosun|yavaşlık|Biraz geri çekil. Cevap yalnızlıkta netleşir.|İnzivan uzadı. Birine kapını arala.
+Kader Çarkı|Dört mevsim dalı|döngü|Mevsim dönüyor. Gelen fırsatı karşıla.|Aynı döngüdesin. Neyi tekrarladığını fark et.
+Adalet|Beyaz zambak|duruluk|Gerçek ortaya çıkar. Dengeli ve dürüst karar ver.|Terazi eğik. Payına düşen sorumluluğu gör.
+Asılan Adam|Söğüt|teslimiyet|Bekle ve başka açıdan bak.|Boşuna oyalanıyorsun. Kararı erteleme.
+Ölüm|Mantar ve yeni filiz|dönüşüm|Bir dönem bitiyor, yenisine yer açılıyor.|Bitmiş olana tutunuyorsun. Bırakmayı dene.
+Denge|İris|uyum|Ölçülü ol. Karışım yavaşça kıvamını bulur.|Bir şeyler aşırıya kaçtı. Ritmini geri al.
+Şeytan|Dikenli sarmaşık|dolanıp kalmak|Seni bağlayan bir alışkanlığa bak.|Bağlar gevşiyor. Özgürleşmeye başladın.
+Kule|Yaran kökler|sarsıntı|Ani bir değişim sahte temelleri yıkar.|Kaçınılmazı erteliyorsun. Çatlakları onar ya da bırak.
+Yıldız|Yasemin|umut|Şifa ve ilham zamanı. Dileğine güven.|Umudun solmuş. Küçük bir ışık ara.
+Ay|Çuha çiçeği|gecede açmak|Her şey göründüğü gibi değil. Sezginle yürü.|Sis dağılıyor. Korkunun aslı ortaya çıkıyor.
+Güneş|Ayçiçeği|neşe|Açıklık, başarı ve sevinç seninle.|Neşe burada ama bulut ardında. Küçük şeyleri kutla.
+Mahkeme|Boru çiçeği|uyanış|Bir çağrı var. Geçmişi affet ve ayağa kalk.|Kendini fazla yargılıyorsun. Çağrıyı duy.
+Dünya|Çiçek çelengi|tamamlanma|Bir döngü güzelce kapanıyor. Emeğini kutla.|Son adım eksik. Yarım kalanı bitir.`.split('\n').map(s=>s.split('|'));
+const zar=document.getElementById('zar'),at=document.getElementById('at'),masa=document.getElementById('masa');
+let n=1;
+const rast=m=>Math.floor(Math.random()*m),bekle=t=>new Promise(r=>setTimeout(r,t));
+document.querySelectorAll('.mod').forEach(b=>b.onclick=()=>{
+  if(at.disabled)return;n=+b.dataset.n;masa.innerHTML='';zar.textContent='❦';
+  document.querySelectorAll('.mod').forEach(x=>x.setAttribute('aria-pressed',x===b));
+});
+at.onclick=async()=>{
+  at.disabled=true;masa.innerHTML='';
+  const deste=[...K.keys()];
+  for(let i=0;i<n;i++){
+    zar.classList.add('don');
+    for(let j=0;j<12;j++){zar.textContent=1+rast(22);await bekle(80)}
+    zar.classList.remove('don');
+    const no=deste.splice(rast(deste.length),1)[0],ters=Math.random()<.5;
+    zar.textContent=no+1;
+    const [ad,bitki,dil,duz,tanlam]=K[no],a=document.createElement('article');
+    a.innerHTML=`${n>1?`<h3>${['Geçmiş','Şimdi','Gelecek'][i]}</h3>`:''}
+    <div class="kart"><div class="ic"><img src="images/arka.jpg" alt=""><div class="on ${ters?'ters':''}"><img src="images/${String(no).padStart(2,'0')}.jpg" alt="${ad}" onerror="this.outerHTML='<div class=bos>${ad}</div>'"></div></div></div>
+    <h2>${ad}</h2><div class="yon">${ters?'Ters':'Düz'}</div><p>${ters?tanlam:duz}</p><p class="bitki">${bitki}: ${dil}</p>`;
+    masa.append(a);
+    await bekle(100);a.querySelector('.kart').classList.add('acik');await bekle(900);
+  }
+  at.disabled=false;
+};
+</script></body></html>
