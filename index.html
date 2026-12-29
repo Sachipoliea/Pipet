@@ -1,17 +1,20 @@
 <!doctype html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kök & Kehanet</title>
-<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Alegreya:wght@400;700&display=swap" rel="stylesheet">
+<meta name="description" content="Botanik tarot: kartını çek, ormanı dinle.">
+<meta property="og:title" content="Kök & Kehanet"><meta property="og:description" content="Botanik tarot falı"><link rel="icon" href="images/icon.png">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="images/icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Metamorphous&family=Grenze+Gotisch:wght@600&family=EB+Garamond:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 :root{--zemin:#1f3329;--yaprak:#a9bd8f;--kagit:#efe4c8;--gul:#c9806a;--altin:#cfae62}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(circle at 50% 0,#36533f,var(--zemin) 65%) fixed var(--zemin);color:var(--kagit);font:17px/1.6 Alegreya,Georgia,serif;text-align:center;padding:24px 16px}
-h1{font:400 clamp(2.4rem,9vw,4rem)/1.1 'IM Fell English',serif;margin:8px 0}
-h2,h3{font-family:'IM Fell English',serif;font-weight:400;margin:0 0 4px}
+body{margin:0;background:radial-gradient(circle at 50% 0,#36533f,var(--zemin) 65%) fixed var(--zemin);color:var(--kagit);font:17px/1.6 'EB Garamond',Georgia,serif;text-align:center;padding:24px 16px}
+h1{font:400 clamp(2.4rem,9vw,4rem)/1.1 'Metamorphous',serif;margin:8px 0}
+h2,h3{font-family:'Metamorphous',serif;font-weight:400;margin:0 0 4px}
 button{font:inherit;cursor:pointer;border:1px solid var(--altin);background:none;color:var(--kagit);border-radius:30px;padding:8px 20px;margin:4px}
 button[aria-pressed=true],#at{background:var(--altin);color:var(--zemin);font-weight:700}
 button:disabled{opacity:.5}
-#zar{width:96px;height:96px;margin:20px auto 8px;display:grid;place-items:center;font:2.6rem 'IM Fell English',serif;background:var(--kagit);color:var(--zemin);border-radius:22px;border:4px double var(--altin)}
+#zar{width:96px;height:96px;margin:20px auto 8px;display:grid;place-items:center;font:2.6rem 'Metamorphous',serif;background:var(--kagit);color:var(--zemin);border-radius:22px;border:4px double var(--altin)}
 .don{animation:d .25s linear infinite}@keyframes d{to{transform:rotate(360deg)}}
 #masa{display:flex;flex-wrap:wrap;justify-content:center;gap:28px;margin-top:28px}
 article{width:min(280px,100%)}
@@ -22,7 +25,7 @@ article{width:min(280px,100%)}
 .on{transform:rotateY(180deg)}
 .on img{width:100%;height:100%;border-radius:12px;object-fit:cover}
 .ters img{rotate:180deg}
-.bos{display:grid;place-content:center;height:100%;border-radius:12px;background:var(--kagit);color:var(--zemin);border:6px double var(--yaprak);font:1.8rem 'IM Fell English',serif}
+.bos{display:grid;place-content:center;height:100%;border-radius:12px;background:var(--kagit);color:var(--zemin);border:6px double var(--yaprak);font:1.8rem 'Metamorphous',serif}
 .yon{color:var(--gul)}.bitki{color:var(--yaprak);font-style:italic}
 @media(prefers-reduced-motion:reduce){.don{animation:none}.ic{transition:none}}
 #yapraklar{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
@@ -46,32 +49,53 @@ article{padding:14px;border-radius:18px}
 #yorum{padding:clamp(20px,5vw,44px);line-height:1.8}#yorum h2,#yorum h3{text-align:center;color:#4c5f3c}#yorum h3{margin-top:28px}
 .yon{color:#a4533d}.bitki{color:#5d7048}#yapraklar i{background:#7d9364;opacity:.22}
 #kolaj{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden}
-#kolaj b{position:absolute;top:0;bottom:0;width:42%;background:url(images/sol.jpg) center/cover;opacity:.55;filter:sepia(.3) saturate(.8);-webkit-mask-image:linear-gradient(90deg,#000 35%,transparent);mask-image:linear-gradient(90deg,#000 35%,transparent)}
-#kolaj b+b{right:0;background-image:url(images/sag.jpg);-webkit-mask-image:linear-gradient(270deg,#000 35%,transparent);mask-image:linear-gradient(270deg,#000 35%,transparent)}
+#kolaj b{position:absolute;left:0;top:0;bottom:0;width:42%;background:url(images/sol.jpg) center/cover;opacity:.55;filter:sepia(.3) saturate(.8);-webkit-mask-image:linear-gradient(90deg,#000 35%,transparent);mask-image:linear-gradient(90deg,#000 35%,transparent)}
+#kolaj b+b{left:auto;right:0;background-image:url(images/sag.jpg);-webkit-mask-image:linear-gradient(270deg,#000 35%,transparent);mask-image:linear-gradient(270deg,#000 35%,transparent)}
 #kolaj img{position:absolute;width:min(12vw,170px);border-radius:10px;box-shadow:0 12px 28px #3b32264d}
 @media(max-width:1000px){#kolaj img{display:none}#kolaj b{width:70%;opacity:.3}}
+nav{margin:8px 0}textarea{width:100%;font:inherit;padding:10px;border-radius:8px}
+#yelpaze{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:760px;margin:18px auto}
+#yelpaze button{padding:0;margin:0;width:58px;height:87px;border-radius:6px;background:url(images/arka.jpg) center/cover;transition:translate .2s}
+#yelpaze button:hover{translate:0 -10px}#yelpaze button:disabled{visibility:hidden}
+#izgara{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:12px;max-width:900px;margin:auto}
+#izgara button{padding:4px;border-radius:10px}#izgara img{width:100%;display:block;border-radius:8px}
+.liste{max-width:640px;margin:12px auto;text-align:left;background:#fbf5e3ee;border:1px solid #a68a45;border-radius:12px;padding:12px 18px}
+body{font-size:19px}h1,h2,h3{font-family:'Metamorphous',serif;font-weight:700}h1{font-size:clamp(2.8rem,11vw,5rem);text-shadow:0 2px 0 #fbf4df,0 4px 14px #a68a4566}
+button{font-family:'Metamorphous',serif}#yorum>h2+p::first-letter{float:left;font:700 3.4rem/.9 'Metamorphous';padding-right:8px;color:#a4533d}
+#yorum h3::before,#yorum h3::after{content:" ❧ ";color:#a68a45}h1{font-family:'Grenze Gotisch','Metamorphous',serif;font-weight:600;font-size:clamp(3.4rem,13vw,6.4rem);text-shadow:0 1px 0 #fff8e0,0 3px 0 #a68a45,0 8px 18px #3b261055}h2,h3{font-weight:400;letter-spacing:.02em}
 </style></head><body>
 <div id="kolaj" aria-hidden="true"><b></b><b></b></div>
 <div id="yapraklar" aria-hidden="true"></div><button id="ses" hidden>Sesi kapat</button>
 <h1>Kök & Kehanet</h1>
 <p>Niyetini tut, zarı at. Toprak cevabını versin.</p>
-<section id="giris">
+<nav><button class="sekme" data-s="fal" aria-pressed="true">Fal</button><button class="sekme" data-s="defter" aria-pressed="false">Defterim</button><button class="sekme" data-s="rehber" aria-pressed="false">Kart rehberi</button></nav>
+<section id="defter" hidden></section>
+<section id="rehber" hidden><div id="detay" class="liste" hidden></div><div id="izgara"></div></section>
+<div id="fal"><section id="giris">
 <h2>Ormana girmeden önce</h2>
 <input id="isim" placeholder="Adın" maxlength="30" aria-label="Adın">
 <select id="cins" aria-label="Cinsiyet"><option value="">Cinsiyet (istersen)</option><option>Kadın</option><option>Erkek</option><option>Belirtmek istemiyorum</option></select>
 <select id="ruh" aria-label="Ruh hali"><option value="">Bugün nasılsın?</option><option>Huzurlu</option><option>Kaygılı</option><option>Heyecanlı</option><option>Yorgun</option><option>Kırgın</option></select>
-<select id="ot" aria-label="Ot seç"><option value="">Avucuna bir ot al</option><option>Lavanta</option><option>Biberiye</option><option>Papatya</option></select>
+<select id="ot" aria-label="Ot seç"><option value="">Avucuna bir ot al</option><option>Lavanta</option><option>Biberiye</option><option>Papatya</option><option>Adaçayı</option><option>Nane</option><option>Melisa</option><option>Kekik</option><option>Fesleğen</option><option>Defne</option><option>Yasemin</option><option>Ihlamur</option><option>Isırgan</option></select>
+<select id="hayvan" aria-label="Hayvan seç"><option value="">Bugün hangi hayvan gibisin? (istersen)</option><option>Kurt</option><option>Baykuş</option><option>Geyik</option><option>Kedi</option><option>Tilki</option><option>Ayı</option><option>Kelebek</option><option>Kaplumbağa</option><option>At</option><option>Kuzgun</option><option>Tavşan</option></select>
 <p>Niyetini düşün ve düğmeye basılı tutarak derin bir nefes al.</p>
+<button id="zarla" type="button">Her şeyi zara bırak</button>
 <button id="nefes">Basılı tut</button><p id="uyari" aria-live="polite"></p>
-<p><small>Bilgilerin kaydedilmez, hiçbir yere gönderilmez.</small></p>
+<p><small>Bilgilerin hiçbir yere gönderilmez; fal defteri yalnızca bu tarayıcıda saklanır.</small></p>
 </section>
 <div id="oyun" hidden>
 <div><button class="mod" data-n="1" aria-pressed="true">Günün kartı</button><button class="mod" data-n="3" aria-pressed="false">Geçmiş, şimdi, gelecek</button></div>
+<div class="liste"><select id="konu" aria-label="Konu"><option>Genel</option><option>Aşk</option><option>İş ve okul</option><option>Para</option></select>
+<textarea id="soru" maxlength="200" placeholder="Aklındaki soru (istersen)" aria-label="Sorun"></textarea>
+<select id="yontem" aria-label="Kart seçme yöntemi"><option value="zar">Zar atarak</option><option value="sec">Desteden kendim seçeyim</option></select></div>
+<p id="neden" class="liste"><b>Günün kartı ne işe yarar?</b> Geleceği haber vermez; güne tek bir niyetle başlamanı sağlar. Sabah kartını çek, gün içinde temasını fark et, akşam alttaki soruya dönüp bir cümle yaz.</p>
 <div id="zar" aria-live="polite">❦</div>
 <button id="at">Zarı at</button>
-<div id="masa"></div>
-<div id="yorum" hidden></div></div>
+<div id="yelpaze"></div><div id="masa"></div>
+<div id="yorum" hidden></div><button id="paylas" hidden>Falımı paylaş</button></div></div>
 <p><small>Eğlence amaçlıdır.</small></p>
+<script src="dil.js"></script>
+<script src="hk.js"></script>
 <script>
 // ad | bitki | bitkinin dili | düz anlam | ters anlam
 const K=`Deli|Karahindiba|rüzgâra güvenmek|Yeni bir başlangıç kapıda. Merakını izle, ilk adımı at.|Acele ediyorsun. Atlamadan önce yere bak.
@@ -96,48 +120,109 @@ Ay|Çuha çiçeği|gecede açmak|Her şey göründüğü gibi değil. Sezginle y
 Güneş|Ayçiçeği|neşe|Açıklık, başarı ve sevinç seninle.|Neşe burada ama bulut ardında. Küçük şeyleri kutla.
 Mahkeme|Boru çiçeği|uyanış|Bir çağrı var. Geçmişi affet ve ayağa kalk.|Kendini fazla yargılıyorsun. Çağrıyı duy.
 Dünya|Çiçek çelengi|tamamlanma|Bir döngü güzelce kapanıyor. Emeğini kutla.|Son adım eksik. Yarım kalanı bitir.`.split('\n').map(s=>s.split('|'));
+if(DIL)KARTLAR[DI].split('\n').forEach((s,i)=>K[i]=s.split('|'));
+(DIL?HKD[DIL]:HK).trim().split('\n').forEach(s=>K.push(s.split('|')));
 const zar=document.getElementById('zar'),at=document.getElementById('at'),masa=document.getElementById('masa');
 let n=1,kisi={};
 const $=id=>document.getElementById(id);
 // seçimler bu kartların gelme şansını 3 katına çıkarır
-const ETKI={Huzurlu:[3,14,17,21],Kaygılı:[2,8,16,18],Heyecanlı:[0,1,7,19],Yorgun:[9,12,14,17],Kırgın:[6,13,17,20],Lavanta:[2,14,17,18],Biberiye:[1,4,7,11],Papatya:[3,8,19,21]};
+const ETKI={Huzurlu:[3,14,17,21],Kaygılı:[2,8,16,18],Heyecanlı:[0,1,7,19],Yorgun:[9,12,14,17],Kırgın:[6,13,17,20],Lavanta:[2,14,17,18],Biberiye:[1,4,7,11],Papatya:[3,8,19,21],Adaçayı:[1,5,9,11],Nane:[0,1,10,14],Melisa:[6,14,17,19],Kekik:[4,7,8,16],Fesleğen:[3,6,10,19],Defne:[7,11,20,21],Yasemin:[2,6,17,18],Ihlamur:[5,9,12,14],Isırgan:[13,15,16,20],
+Kurt:[8,18,20,26],Baykuş:[2,5,9,27],Geyik:[3,7,17,23],Kedi:[2,12,18,19],Tilki:[0,1,10,24],Tavşan:[3,17,18,25],Ayı:[4,8,9,22],Kelebek:[0,13,17,20],Kaplumbağa:[5,12,14,21],At:[0,7,16,19],Kuzgun:[1,13,16,18]};
 const GECMIS=['her şeyi geride bırakıp bilmediğin bir yola çıkmayı göze almışsın','elindekilerle yoktan bir şey kurmuşsun','kimseye söylemediğin bir şeyi içinde taşımışsın','birine ya da bir işe çok emek vermişsin','güçlü durmak zorunda kalmışsın','birinin öğüdü yolunu değiştirmiş','kalbinle aklın arasında bir seçim yapmışsın','inatla mücadele edip yol almışsın','öfken yerine sabrını seçmişsin','kalabalıktan çekildiğin bir dönem olmuş','beklemediğin bir anda şansın dönmüş','haksızlığa uğradığını hissetmişsin','uzun süre arada kalıp beklemişsin','bir şeyin bitişini kabullenmek zorunda kalmışsın','iki uç arasında denge aramışsın','sana iyi gelmeyen bir şeye bağlanmışsın','güvendiğin bir şey aniden sarsılmış','zor bir zamandan sonra yeniden umut etmişsin','belirsizlik yüzünden uykun kaçmış','içten güldüğün, parladığın bir dönem yaşamışsın','kendinle hesaplaşıp yeniden başlamışsın','önemli bir şeyi sonuna kadar getirmişsin'];
 function sec(deste){
-  const w=deste.map(k=>1+[kisi.ruh,kisi.ot].filter(x=>ETKI[x].includes(k)).length*2);
+  const w=deste.map(k=>1+[kisi.ruh,kisi.ot,kisi.hayvan].filter(x=>x&&ETKI[x].includes(k)).length*2+temalar().filter(t=>t[1].includes(k)).length*2);
   let x=Math.random()*w.reduce((a,b)=>a+b);
   return deste.splice(w.findIndex(v=>(x-=v)<0),1)[0];
 }
 const OGUT=['Bu hafta daha önce yapmadığın küçük bir şeyi dene.','Aklındaki fikri yaz ve ilk adımı bugün at.','Rüyalarını ve ilk hislerini not et.','Bedenine iyi bak; güzel bir yemek, bir yürüyüş.','Ertelediğin bir düzeni kur, gerekirse hayır de.','Güvendiğin, görmüş geçirmiş biriyle konuş.','Sevdiğin kişiye içinden geçeni açıkça söyle.','Tek bir hedef seç, dikkatini dağıtanı kenara koy.','Kendine sert davrandığın yerde yumuşa.','Bir akşamını ekransız, yalnız geçir.','Kontrol edemediğini bırak, edebildiğine hazırlan.','İki tarafı da yazıp dürüstçe tart.','Bir gün bekle, sonra aynı soruya yeniden bak.','Artık kullanmadığın bir şeyi uğurla.','Gününe dinlenmeye de yer aç.','Seni yoran bir alışkanlığı üç gün bırakmayı dene.','Sarsılan şeyin altında neyin sağlam kaldığına bak.','Küçük bir dilek tut ve ona doğru bir şey yap.','Korkunu kâğıda dök; gündüz tekrar oku.','Seni güldüren insanlarla vakit geçir.','Kendini affettiğin bir cümle kur.','Bitirdiklerini say ve kendini kutla.'];
 const RUH={Huzurlu:'İçindeki sakinlik, kartları aceleye kapılmadan okuman için iyi bir zemin. Bu dinginliği neye borçlu olduğunu hatırla.',Kaygılı:'Zihnin şu sıra ileriye koşuyor olabilir. Kartlar kesin bir hüküm değil; bugüne dönüp tek bir adıma bakman için bir davet.',Heyecanlı:'İçinde kıpır kıpır bir enerji var. Onu dağıtmadan tek bir yöne akıtırsan güzel şeyler kurabilirsin.',Yorgun:'Uzun bir yoldan geliyor gibisin. Her cevabı bugün bulmak zorunda değilsin; toprak da kışın dinlenir.',Kırgın:'Bir şey canını yakmış olabilir. Bunu küçümseme; kendine, bir dosta davranacağın kadar şefkatli davran.'};
-const OT={Lavanta:'Avucuna aldığın lavanta sakinliği simgeler: cevabı zorlamadan bekle.',Biberiye:'Seçtiğin biberiye hafızayı simgeler: eski bir dersin bugün işine yarayabilir.',Papatya:'Seçtiğin papatya sabrı ve sadeliği simgeler: en basit yol bazen en doğrusudur.'};
+const OT={Isırgan:'Seçtiğin ısırgan korunmayı simgeler; bugün buna yer aç.',Ihlamur:'Seçtiğin ihlamur huzuru simgeler; bugün buna yer aç.',Yasemin:'Seçtiğin yasemin sevgiyi simgeler; bugün buna yer aç.',Defne:'Seçtiğin defne başarıyı simgeler; bugün buna yer aç.',Fesleğen:'Seçtiğin fesleğen bolluğu simgeler; bugün buna yer aç.',Kekik:'Seçtiğin kekik cesareti simgeler; bugün buna yer aç.',Melisa:'Seçtiğin melisa gönül ferahlığını simgeler; bugün buna yer aç.',Nane:'Seçtiğin nane zihin açıklığını simgeler; bugün buna yer aç.',Adaçayı:'Seçtiğin adaçayı arınmayı simgeler; bugün buna yer aç.',Lavanta:'Avucuna aldığın lavanta sakinliği simgeler: cevabı zorlamadan bekle.',Biberiye:'Seçtiğin biberiye hafızayı simgeler: eski bir dersin bugün işine yarayabilir.',Papatya:'Seçtiğin papatya sabrı ve sadeliği simgeler: en basit yol bazen en doğrusudur.'};
+const HAYVAN={Kurt:'sürünü ve sadakati',Baykuş:'karanlıkta görmeyi',Geyik:'zarafetle yön bulmayı',Kedi:'kendi sınırını korumayı',Tilki:'kıvrak zekâyı',Ayı:'güç toplamak için inine çekilmeyi',Kelebek:'kabuk değiştirmeyi',Kaplumbağa:'yavaş ama sağlam ilerlemeyi',At:'özgürce koşmayı',Kuzgun:'gizli olanı sezmeyi',Tavşan:'sezgiyle hızlı davranmayı'};
+const E='HHSTATHSATAHSSATAHSAATTSASAH';
+const ELEM={A:['ateş','istek ve hareket','Enerjini tek bir işe ver, yoksa kendini yakarsın.'],S:['su','duygu ve sezgi','Hissettiğine bir ad koy; adı konan duygu durulur.'],H:['hava','düşünce ve söz','Kafandakini yaz ya da birine anlat.'],T:['toprak','emek ve beden','Somut, küçük ve elle tutulur bir adım at.']};
+const GUN=['bilmediğin bir sokaktan yürü','yarım bir fikri başlat','cevap vermeden önce bekle','birine ya da kendine bir ikram hazırla','gününü üç maddeyle planla','bir büyüğe danış','sevdiğin birine güzel bir söz söyle','en çok ertelediğin işe ilk sen git','sinirlendiğin anda üç nefes al','yarım saat sessiz kal','beklenmedik bir davete açık ol','verdiğin bir sözü yerine getir','bir meseleye karşı tarafın gözünden bak','bir çekmeceyi boşalt','yemeğini ve molanı aksatma','telefonu bir saat uzağa koy','planın bozulursa yenisini sakince kur','bir dileğini yüksek sesle söyle','aklına gelen kuşkuyu kanıtla sına','güneşe çık ve bir şeyi kutla','eski bir kırgınlığı gözden geçir','yarım kalan bir işi bitir'];
+const SORU=['Bugün neyi ilk kez denedim?','Elimdeki hangi beceriyi kullandım?','İç sesim bana ne dedi?','Neyi besledim?','Nerede sınır koydum?','Kimden ne öğrendim?','Seçimim değerlerime uydu mu?','Dizginler ne zaman elimdeydi?','Nerede sabrettim?','Yalnızken ne fark ettim?','Gün beni nerede şaşırttı?','Kime karşı adil davrandım?','Neye başka açıdan baktım?','Neyi bıraktım?','Neyi fazla kaçırdım?','Beni ne bağladı?','Ne sarsıldı, ne ayakta kaldı?','Bana ne umut verdi?','Hangi korkum gerçek çıkmadı?','Beni ne güldürdü?','Kendime hangi konuda haksızlık ettim?','Neyi tamamladım?'];
+const secim=d=>d[rast(d.length)];
+// [anahtar kelimeler, kartlar, tr, en, de]
+const TEMA=[
+[/aşk|sevgi|sevdiğ|ilişki|love|crush|amor|amour|amore|liebe|beziehung/,[6,3,17,19],'Yazdığında sevgi öne çıkıyor. Beklediğin ilgiyi açıkça söylemek iyi bir başlangıç.','Love stands out in your words. Saying what you hope for is a good start.','In deinen Worten steht die Liebe vorn. Sag offen, was du dir wünschst.'],
+[/boşluk|yalnız|anlamsız|özle|empt|lonely|miss |leer|einsam|vermiss/,[9,17,14,2],'Yazdığında bir boşluk ya da yalnızlık hissi var. Güvendiğin birine bugün kısa bir mesaj at.','There is emptiness or loneliness in your words. Send someone you trust a short message today.','Da klingt Leere oder Einsamkeit an. Schreib heute jemandem, dem du vertraust.'],
+[/iş |işim|kariyer|okul|sınav|ders|job|work|trabajo|travail|lavoro|exam|school|arbeit|prüfung|schule/,[1,7,4,21],'Konu iş ya da okul: tek bir somut adım seç.','This is about work or study: pick one concrete step.','Es geht um Arbeit oder Studium: wähle einen konkreten Schritt.'],
+[/para|borç|maaş|money|debt|dinero|argent|soldi|geld|schulden/,[10,3,4,11],'Para kaygısı görünüyor. Kart yerine rakamlara bakarak karar ver.','Money is on your mind. Decide by the numbers, not the cards.','Geld beschäftigt dich. Entscheide nach Zahlen, nicht nach Karten.'],
+[/kaygı|korku|endişe|stres|anx|afraid|worr|angst|sorge|stress/,[18,8,17,14],'Kaygı seziliyor. Önce bir nefes al; kontrol edebildiğin tek şeyi seç.','I sense worry. Breathe, then choose one thing you can control.','Da ist Sorge. Atme und wähle eine Sache, die du beeinflussen kannst.'],
+[/ayrıl|terk|kayb|breakup|lost|left me|trennung|verlass|verlor/,[13,16,17,20],'Bir ayrılık ya da kayıp izi var. Kendine zaman tanı.','There is a trace of loss. Give yourself time.','Da ist eine Spur von Verlust. Gib dir Zeit.'],
+[/karar|seçim|yapmalı|decid|should i|entscheid|soll ich/,[6,11,7,12],'Bir karar eşiğindesin. İki seçeneği yan yana yaz.','You face a decision. Write both options side by side.','Du stehst vor einer Entscheidung. Schreib beide Wege auf.']];
+const metin=()=>{const q=$('soru').value;return q.toLocaleLowerCase('tr')+' '+q.toLowerCase()+' '};
+const temalar=()=>TEMA.filter(t=>t[0].test(metin()));
+const KRIZ=/intihar|kendimi öldür|ölmek ist|yaşamak istemi|canıma kıy|kendime zarar|suicid|kill myself|want to die|quiero morir|matarme|hacerme daño|envie de mourir|me tuer|me faire du mal|voglio morire|uccidermi|farmi del male|self.?harm|umbringen|sterben will|will sterben|selbstmord|suizid/;
+const DESTEK=['Yazdıkların bir faldan daha önemli. Şu an yalnız kalma: güvendiğin birini ara. Kendine zarar verme riski varsa hemen 112’yi ara.','What you wrote matters more than a reading. Please do not stay alone: call someone you trust. If you might hurt yourself, call your emergency number now (112 in Europe, 988 in the US).','Was du geschrieben hast, ist wichtiger als jede Legung. Bleib nicht allein: ruf jemanden an, dem du vertraust. Bei Gefahr sofort 112 wählen.','Lo que has escrito importa más que una lectura. No te quedes a solas: llama a alguien de confianza. Si corres peligro, llama a emergencias (112).','Ce que tu as écrit compte plus qu’un tirage. Ne reste pas sans personne : appelle un proche. En cas de danger, appelle le 112.','Quello che hai scritto conta più di una lettura. Non restare senza nessuno: chiama una persona fidata. Se sei in pericolo, chiama il 112.'];
+function olasilik(c){
+  const agirlik=k=>1+[kisi.ruh,kisi.ot,kisi.hayvan].filter(x=>x&&ETKI[x].includes(k)).length*2+temalar().filter(t=>t[1].includes(k)).length*2;
+  const top=K.reduce((a,_,k)=>a+agirlik(k),0);
+  const liste=c.map(([k])=>`${K[k][0]} %${(100*agirlik(k)/top).toFixed(1)}`).join(', ');
+  return [`İlk çekilişte gelme olasılıkları (seçimlerin ve yazdıklarınla): ${liste}. Eşit şansta her kart %${(100/K.length).toFixed(1)} olurdu.`,`First-draw odds with your choices and words: ${liste}. With equal chance each card would be %${(100/K.length).toFixed(1)}.`,`Chancen beim ersten Zug mit deiner Wahl und deinen Worten: ${liste}. Ohne Einfluss wären es je %${(100/K.length).toFixed(1)}.`,`Probabilidad en la primera carta: ${liste}. Al azar puro: %${(100/K.length).toFixed(1)}.`,`Probabilité au premier tirage : ${liste}. Au pur hasard : %${(100/K.length).toFixed(1)}.`,`Probabilità alla prima carta: ${liste}. A caso: %${(100/K.length).toFixed(1)}.`][DIL?DI+1:0];
+}
+function yorumDis(c){
+  const y=$('yorum');y.innerHTML='';
+  const ekle=(tag,m)=>{const e=document.createElement(tag);e.textContent=m;y.append(e)},L=(e,d)=>DI?d:e;
+  ekle('h2',`${kisi.isim}, ${L('what the earth tells you','was die Erde dir sagt')}`);
+  ekle('p',L(`You came in feeling ${T(kisi.ruh).toLowerCase()} with ${T(kisi.ot).toLowerCase()} in your hand.`,`Du kamst mit der Stimmung „${T(kisi.ruh)}“ und dem Kraut ${T(kisi.ot)}.`)+(kisi.hayvan?L(` Your animal today: ${T(kisi.hayvan)}.`,` Dein Tier heute: ${T(kisi.hayvan)}.`):''));
+  c.forEach(([k,t],i)=>{const [ad,bitki,dil,duz,ters]=K[k];
+    ekle('h3',(c.length>1?L(['Behind you','Where you stand','Ahead'],['Hinter dir','Wo du stehst','Vor dir'])[i]:L('Today','Heute'))+': '+ad);
+    ekle('p',`${t?ters:duz} ${L(`Its plant is ${bitki.toLowerCase()}, which speaks of ${dil}. Ask yourself where that shows up in your life.`,`Ihre Pflanze: ${bitki}. Sie spricht von ${dil}. Wo zeigt sich das in deinem Leben?`)}`)});
+  if(c.length>1){let q=c.reduce((a,x)=>a+x[0],0);while(q>21)q=String(q).split('').reduce((a,b)=>a+ +b,0);
+    ekle('h3',L('Hidden card: ','Verborgene Karte: ')+K[q][0]);ekle('p',K[q][3])}
+  y.hidden=false;
+}
 function yorumla(c){
-  const y=$('yorum'),t=c.filter(x=>x[1]).length,p=m=>{const e=document.createElement('p');e.textContent=m;y.append(e)};
-  y.innerHTML='<h2></h2>';y.firstChild.textContent=kisi.isim+', toprağın sana anlattığı';
-  const h3=m=>{const e=document.createElement('h3');e.textContent=m;y.append(e)};
-  p(`Sevgili ${kisi.isim}, ormana girerken kendini ${kisi.ruh.toLocaleLowerCase('tr')} hissettiğini söyledin. ${RUH[kisi.ruh]}`);
-  p(`${OT[kisi.ot]} ${['Üç kartın da düz geldi: rüzgâr büyük ölçüde arkanda.','Bir kartın ters geldi: yol açık ama bir pürüz ilgini istiyor.','İki kartın ters geldi: ilerlemeden önce içindeki düğümlere bakmak iyi olur.','Üç kartın da ters geldi: bu bir felaket haberi değil, durup dinlenme çağrısı.'][t]}`);
-  c.forEach(([k,ters],i)=>{
-    const [ad,bitki,dil,duz,tanlam]=K[k];
-    h3(['Köklerin: ','Gövden: ','Filizlerin: '][i]+ad);
-    p([`Hayatının bir noktasında ${GECMIS[k]} gibi görünüyor. O günler sandığından daha çok iz bırakmış olabilir.`,`Şu anki halinin merkezinde bu kart duruyor. Günlük telaşın altında asıl mesele burada olabilir.`,`Bu kart kesin bir gelecek değil, bugünkü yönün sürerse karşılaşabileceğin bir ihtimal.`][i]);
-    p(`${ters?tanlam:duz} ${ters?'Ters gelişi, bu enerjinin içe döndüğünü ya da henüz akacak yer bulamadığını anlatıyor.':'Düz gelişi, bu enerjiyi rahatça kullanabileceğini anlatıyor.'}`);
-    p(`Kartın bitkisi ${bitki.toLocaleLowerCase('tr')}; dili ise ${dil}. Kendine şunu sor: Hayatımda bunun karşılığı nerede? ${OGUT[k]}`);
-  });
-  h3('Üçü birlikte');
-  p(`Hikâyen ${K[c[0][0]][2]} temasından başlıyor, bugün ${K[c[1][0]][2]} ile sınanıyor ve ${K[c[2][0]][2]} yönüne uzanıyor. Geçmişte öğrendiğin şey, bugünkü düğümü çözmek için elindeki en iyi araç olabilir.`);
-  p(`${kisi.isim}, son söz sende. Kartlar bir ayna tutar, kararı sen verirsin. Bu yorumdan sana dokunan tek cümleyi al, gerisini rüzgâra bırak.`);
+  if(DIL)return yorumDis(c);
+  const y=$('yorum');y.innerHTML='';
+  const ekle=(tag,m)=>{const e=document.createElement(tag);e.textContent=m;y.append(e)},p=m=>ekle('p',m),h3=m=>ekle('h3',m);
+  const ad=k=>K[k][0],anlam=([k,t])=>K[k][t?4:3];
+  if(c.length===1){
+    const [k,t]=c[0],el=ELEM[E[k]];
+    ekle('h2',kisi.isim+', bugünün pusulası');
+    p(`Bugünün cevabı ${ad(k)}: ${anlam(c[0])} Bu, olacak bir olayın haberi değil; bugün dikkatini nereye vereceğinin işareti.`);
+    h3('Bugün yap');p(`${t?'Acele etmeden, küçük ölçekte: ':''}${GUN[k]}. ${el[2]}`);
+    h3('Dikkat et');p(K[k][4].split('.')[0]+(t?' hissi bugün öne çıkabilir.':' tuzağına düşme.'));
+    h3('Akşam sorusu');p(SORU[k]);
+    y.hidden=false;return;
+  }
+  const [g,s,l]=c.map(x=>x[0]),t=c.filter(x=>x[1]).length;
+  ekle('h2',kisi.isim+', toprağın sana anlattığı');
+  p(secim([`Rüzgâr ${ad(g)} ile esmeye başladı, ${ad(s)} ile dindi ve ${ad(l)} ile yön gösterdi.`,`Masana önce ${ad(g)}, ardından ${ad(s)}, en son ${ad(l)} düştü; bu üçlü bir yolculuk anlatıyor.`,`Bugün orman sana ${ad(s)} kartını merkeze koyarak konuşuyor.`])+' '+RUH[kisi.ruh]);
+  h3('Ardında bıraktığın: '+ad(g));
+  p(secim([`Hayatının bir noktasında ${GECMIS[g]} gibi görünüyor.`,`Kartlara bakılırsa bir zamanlar ${GECMIS[g]}.`,`Eski bir sayfada şu yazıyor sanki: ${GECMIS[g]}.`])+' '+anlam(c[0]));
+  h3('Şu an durduğun yer: '+ad(s));
+  p(`${anlam(c[1])} ${secim(['Gözden kaçırdığın ayrıntı burada saklı olabilir.','Son günlerde aynı konuya dönüp duruyorsan sebebi bu olabilir.','Düğüm burada; çözülürse gerisi rahatlar.'])} ${OGUT[s]}`);
+  h3('Ufukta: '+ad(l));
+  p(`${secim(['Bu yolda yürümeye devam edersen','Rüzgâr böyle eserse','Bugünkü niyetini korursan'])} karşına çıkabilecek tema ${K[l][2]}. ${anlam(c[2])} Bunun için: ${GUN[l]}.`);
+  h3('Elementlerin dili');
+  const say={};c.forEach(([k])=>say[E[k]]=(say[E[k]]||0)+1);
+  const bas=Object.keys(say).sort((a,b)=>say[b]-say[a])[0],yok=Object.keys(ELEM).filter(e=>!say[e]).map(e=>ELEM[e][0]);
+  p((say[bas]>1?`Açılımında ${ELEM[bas][0]} ağır basıyor: konu ${ELEM[bas][1]}. ${ELEM[bas][2]}`:`Üç farklı element bir arada: ${c.map(([k])=>ELEM[E[k]][0]).join(', ')}. Meselen tek yönlü değil.`)+` Eksik kalan: ${yok.join(' ve ')}; dengeyi orada arayabilirsin.`);
+  let q=g+s+l;while(q>21)q=String(q).split('').reduce((a,b)=>a+ +b,0);
+  h3('Gizli kart: '+ad(q));
+  p(`Üç kartın sayıları toplanınca ${ad(q)} çıkıyor. Açılımın alt akıntısı bu: ${K[q][3]} Bitkisi ${K[q][1].toLocaleLowerCase('tr')}, dili ${K[q][2]}.`);
+  h3('Yanındaki yoldaşlar');
+  p(OT[kisi.ot]+(kisi.hayvan?` ${kisi.hayvan} gibi hissetmen de boşuna değil: ${HAYVAN[kisi.hayvan]} hatırlatıyor. Bunu ${ad(s)} kartıyla birlikte düşün.`:''));
+  const eski=oku('kk-defter',[]).slice(1).flatMap(x=>x.c.map(z=>z[0])),tekrar=[g,s,l].find(k=>eski.includes(k));
+  if(tekrar!==undefined){h3('Geri dönen kart');p(`${ad(tekrar)} defterinde daha önce de çıkmış. Kapanmamış bir başlık olabilir; o gün ne sorduğuna bak.`)}
+  h3('Son söz');
+  p(['Üçü de düz: kapılar aralık, ilk adım senin.','Bir ters kart: tek bir pürüzü gider, yol açılır.','İki ters kart: yavaşla, önce içeriyi topla.','Üçü de ters: kötü haber değil, dinlenme çağrısı.'][t]+` Kendine akşam şunu sor: ${SORU[s]}`);
   y.hidden=false;
 }
 let sayac,d=0;
 const birak=()=>{clearInterval(sayac);d=0;$('nefes').style.setProperty('--d','0%')};
 function basla(){
-  kisi={isim:$('isim').value.trim(),ruh:$('ruh').value,ot:$('ot').value,cins:$('cins').value};
+  kisi={isim:$('isim').value.trim(),ruh:$('ruh').value,ot:$('ot').value,hayvan:$('hayvan').value,cins:$('cins').value};
   if(!kisi.isim||!kisi.ruh||!kisi.ot){$('uyari').textContent='Adını, ruh halini ve otunu seç.';return}
   birak();kuslar();
   sayac=setInterval(()=>{d+=2;$('nefes').style.setProperty('--d',d+'%');
     if(d>=100){birak();$('giris').hidden=true;$('oyun').hidden=false}},60);
 }
 $('nefes').onpointerdown=basla;
+$('zarla').onclick=()=>{['ot','hayvan','ruh'].forEach(id=>{const s=$(id);if(id!=='ruh'||!s.value)s.selectedIndex=1+rast(s.options.length-1)})};
 $('nefes').onkeydown=e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();basla()}};
 ['pointerup','pointerleave','pointercancel','keyup'].forEach(o=>$('nefes').addEventListener(o,birak));
 let acik=true;
@@ -153,27 +238,81 @@ for(let i=0;i<30;i++){const e=document.createElement('i'),b=20+Math.random()*70;
   e.style.cssText=`width:${b}px;height:${b}px;left:${Math.random()*100}%;top:${Math.random()*100}%;rotate:${Math.random()*360}deg;animation-delay:-${Math.random()*7}s`;$('yapraklar').append(e)}
 const rast=m=>Math.floor(Math.random()*m),bekle=t=>new Promise(r=>setTimeout(r,t));
 document.querySelectorAll('.mod').forEach(b=>b.onclick=()=>{
-  if(at.disabled)return;n=+b.dataset.n;masa.innerHTML='';$('yorum').hidden=true;zar.textContent='❦';
+  if(at.disabled&&!$('yelpaze').children.length)return;at.disabled=false;n=+b.dataset.n;temizle();$('neden').hidden=n!==1;zar.textContent='❦';
   document.querySelectorAll('.mod').forEach(x=>x.setAttribute('aria-pressed',x===b));
 });
+const oku=(a,v)=>{try{return JSON.parse(localStorage.getItem(a))||v}catch(e){return v}};
+const yaz=(a,v)=>{try{localStorage.setItem(a,JSON.stringify(v))}catch(e){}};
+const resim=no=>`images/${String(no).padStart(2,'0')}.jpg`;
+const KONU={'Genel':'Bu kartları hayatının en çok ses çıkaran köşesine uyarla.','Aşk':'Aşk için: karşındakinden ne beklediğini kadar ne verdiğine de bak ve açık konuş.','İş ve okul':'İş ve okul için: büyük hedefi bu haftanın tek bir işine indir.','Para':'Para için: kart yatırım tavsiyesi değildir; harcamalarını yazıp gerçek rakamlara bak.'};
+function temizle(){masa.innerHTML='';$('yelpaze').innerHTML='';$('yorum').hidden=$('paylas').hidden=true}
+async function ac_(no,ters,baslik){
+  const [ad,bitki,dil,duz,tanlam]=K[no],a=document.createElement('article');
+  a.innerHTML=`<h3>${baslik}</h3><div class="kart"><div class="ic"><img src="images/arka.jpg" alt=""><div class="on ${ters?'ters':''}"><img src="${resim(no)}" alt="${ad}"></div></div></div>
+  <h2>${ad}</h2><div class="yon">${ters?'Ters':'Düz'}</div><p>${ters?tanlam:duz}</p><p class="bitki">${bitki}: ${dil}</p>`;
+  masa.append(a);await bekle(100);a.querySelector('.kart').classList.add('acik');await bekle(900);
+}
+const tersMi=()=>localStorage.getItem('kk-ters')!=='false'&&Math.random()<(['Kaygılı','Kırgın','Yorgun'].includes(kisi.ruh)?.4:.25);
+function bitir(c){
+  yorumla(c);
+  [...temalar().map(t=>t[DIL?DI+3:2]),olasilik(c)].filter(Boolean).forEach(m=>{const e=document.createElement('p');e.textContent=m;$('yorum').append(e)});if(n===3){
+    const ek=document.createElement('p'),q=$('soru').value.trim();
+    ek.textContent=(q?`“${q}” — `:'')+(DIL?T($('konu').value):KONU[$('konu').value]);$('yorum').append(ek)}
+  $('paylas').hidden=false;
+  $('paylas').onclick=async()=>{
+    const m='Kök & Kehanet falım: '+c.map(([k,t])=>K[k][0]+(t?` (${T('Ters')})`:'')).join(', ');
+    try{if(navigator.share)await navigator.share({text:m,url:location.href});else{await navigator.clipboard.writeText(m+' '+location.href);$('paylas').textContent='Kopyalandı'}}catch(e){}
+  };
+}
+const kaydet=c=>yaz('kk-defter',[{t:new Date().toLocaleDateString('tr'),konu:$('konu').value,soru:$('soru').value.trim(),c},...oku('kk-defter',[])].slice(0,50));
 at.onclick=async()=>{
-  at.disabled=true;masa.innerHTML='';$('yorum').hidden=true;const cekilen=[];
-  const deste=[...K.keys()];
+  temizle();
+  if(KRIZ.test(metin())){$('yorum').textContent=DESTEK[DIL?DI+1:0];$('yorum').hidden=false;return}
+  at.disabled=true;
+  const deste=[...K.keys()],cekilen=[],basliklar=n===1?['Günün kartı']:['Geçmiş','Şimdi','Gelecek'];
+  const bugun=new Date().toLocaleDateString('tr'),gun=oku('kk-gun',null);
+  if(n===1&&gun&&gun.g===bugun){zar.textContent=gun.c[0][0]+1;await ac_(...gun.c[0],'Günün kartı (bugün çekildi)');bitir(gun.c);at.disabled=false;return}
+  const cek=async()=>{const no=sec(deste),ters=tersMi();zar.textContent=no+1;cekilen.push([no,ters]);await ac_(no,ters,basliklar[cekilen.length-1])};
+  const son=()=>{kaydet(cekilen);if(n===1)yaz('kk-gun',{g:bugun,c:cekilen});bitir(cekilen);at.disabled=false};
+  if($('yontem').value==='sec'){
+    let mesgul=false;
+    for(let i=0;i<K.length;i++){const b=document.createElement('button');b.setAttribute('aria-label',`${i+1}. kapalı kart`);
+      b.onclick=async()=>{if(mesgul||cekilen.length>=n)return;mesgul=true;b.disabled=true;await cek();mesgul=false;
+        if(cekilen.length===n){$('yelpaze').innerHTML='';son()}};
+      $('yelpaze').append(b)}
+    return;
+  }
   for(let i=0;i<n;i++){
     zar.classList.add('don');
-    for(let j=0;j<12;j++){zar.textContent=1+rast(22);await bekle(80)}
-    zar.classList.remove('don');
-    const no=sec(deste),ters=Math.random()<(['Kaygılı','Kırgın','Yorgun'].includes(kisi.ruh)?.4:.25);
-    cekilen.push([no,ters]);
-    zar.textContent=no+1;
-    const [ad,bitki,dil,duz,tanlam]=K[no],a=document.createElement('article');
-    a.innerHTML=`${n>1?`<h3>${['Geçmiş','Şimdi','Gelecek'][i]}</h3>`:''}
-    <div class="kart"><div class="ic"><img src="images/arka.jpg" alt=""><div class="on ${ters?'ters':''}"><img src="images/${String(no).padStart(2,'0')}.jpg" alt="${ad}" onerror="this.outerHTML='<div class=bos>${ad}</div>'"></div></div></div>
-    <h2>${ad}</h2><div class="yon">${ters?'Ters':'Düz'}</div><p>${ters?tanlam:duz}</p><p class="bitki">${bitki}: ${dil}</p>`;
-    masa.append(a);
-    await bekle(100);a.querySelector('.kart').classList.add('acik');await bekle(900);
+    for(let j=0;j<12;j++){zar.textContent=1+rast(K.length);await bekle(80)}
+    zar.classList.remove('don');await cek();
   }
-  if(n===3)yorumla(cekilen);
-  at.disabled=false;
+  son();
 };
-</script></body></html>
+$('yontem').onchange=()=>{at.textContent=$('yontem').value==='sec'?'Desteyi aç':'Zarı at';temizle();at.disabled=false};
+function defter(){
+  const d=oku('kk-defter',[]),s=$('defter');s.innerHTML='';
+  const kutu=m=>{const e=document.createElement('div');e.className='liste';e.textContent=m;s.append(e)};
+  if(!d.length)return kutu('Defterin henüz boş. İlk falını açınca burada görünecek.');
+  const say={};d.forEach(x=>x.c.forEach(([k])=>say[k]=(say[k]||0)+1));
+  const en=Object.keys(say).sort((a,b)=>say[b]-say[a])[0];
+  kutu(DIL?`${d.length} · ${K[en][0]} ×${say[en]}`:`${d.length} fal kayıtlı. En sık gelen kartın: ${K[en][0]} (${say[en]} kez).`);
+  d.forEach(x=>kutu(`${x.t} · ${T(x.konu)}${x.soru?' · '+x.soru:''} → ${x.c.map(([k,t])=>K[k][0]+(t?` (${T('Ters')})`:'')).join(', ')}`));
+  const b=document.createElement('button');b.textContent='Defteri sil';
+  b.onclick=()=>{if(b.textContent==='Emin misin? Tekrar bas'){yaz('kk-defter',[]);defter()}else b.textContent='Emin misin? Tekrar bas'};s.append(b);
+}
+K.forEach(([ad,bitki,dil,duz,tanlam],k)=>{const b=document.createElement('button');
+  b.innerHTML=`<img src="${resim(k)}" alt="" loading="lazy">${ad}`;
+  b.onclick=()=>{$('detay').hidden=false;$('detay').innerHTML=`<h2>${ad}</h2><p><b>Düz:</b> ${duz}</p><p><b>Ters:</b> ${tanlam}</p><p class="bitki">${bitki}: ${dil}</p>`;$('detay').scrollIntoView({behavior:'smooth'})};
+  $('izgara').append(b)});
+document.querySelectorAll('.sekme').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.sekme').forEach(x=>{x.setAttribute('aria-pressed',x===b);$(x.dataset.s).hidden=x!==b});
+  if(b.dataset.s==='defter')defter();
+});
+</script><script src="ek.js"></script>
+<script src="son.js"></script>
+<script src="ek2.js"></script>
+<script src="derin.js"></script>
+<script src="ek3.js"></script>
+<script src="buyu.js"></script>
+</body></html>
